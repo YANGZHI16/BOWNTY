@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YangzhiUUM | Malaysia Labour Force Participation Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2304070f%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2740%27 font-family=%27monospace%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%2346f4ff%27%3EY%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Interactive dashboard of Malaysia’s labour force participation rate, 1990 to 2025, with a June 2026 assessment. Student project based on DOSM Labour Force Survey data.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:234 240 252;--sf:255 255 255;--tx:11 21 48;--mu:78 94 134;--cy:0 124 156;--vi:90 72 224;--mg:204 36 118;--au:158 112 0;--ln:0 110 150}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:4 7 16;--sf:14 22 46;--tx:228 239 255;--mu:132 150 188;--cy:70 244 255;--vi:146 128 255;--mg:255 86 168;--au:255 206 60;--ln:70 244 255}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:4 7 16;--sf:14 22 46;--tx:228 239 255;--mu:132 150 188;--cy:70 244 255;--vi:146 128 255;--mg:255 86 168;--au:255 206 60;--ln:70 244 255}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:rgb(var(--bg));color:rgb(var(--tx));font:400 15px/1.55 "Space Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:0 auto;padding:20px 20px 48px}
+.top{background:rgb(var(--sf));border-bottom:1px solid rgb(var(--ln)/.1)}
+.top>div{max-width:1240px;margin:auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700}
+.brand i{width:26px;height:26px;border-radius:7px;background:rgb(var(--cy));color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+.brand span{font-weight:500;color:rgb(var(--mu));font-size:13px}
+.bn{font-size:12.5px;color:rgb(var(--mu));padding:8px 12px;border:1px dashed rgb(var(--au)/.6);border-radius:8px;margin-bottom:14px;background:rgb(var(--au)/.06)}
+.bc{font-size:13px;color:rgb(var(--mu));margin-bottom:10px}.bc b{color:rgb(var(--tx));font-weight:600}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.ey{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--cy));margin-bottom:4px}
+h1{margin:0;font-size:clamp(26px,4.4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.sub{margin:8px 0 0;color:rgb(var(--mu));max-width:68ch}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.live{display:flex;align-items:center;gap:8px;font:600 12px JetBrains Mono,ui-monospace,monospace;color:rgb(var(--cy));padding:7px 12px;border:1px solid rgb(var(--cy)/.3);border-radius:99px;background:rgb(var(--cy)/.07)}
+.live i{width:8px;height:8px;border-radius:50%;background:rgb(var(--cy));animation:pu 2s infinite}
+@keyframes pu{50%{opacity:.3;transform:scale(.7)}}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,.tip:focus-visible{outline:2px solid rgb(var(--au));outline-offset:2px}
+.bt,.fb button,.chips button{border:1px solid rgb(var(--ln)/.18);background:rgb(var(--sf));color:rgb(var(--tx));border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:500}
+.bt:hover,.fb button:hover,.chips button:hover{border-color:rgb(var(--cy));color:rgb(var(--cy))}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button[aria-pressed=true],.bt.pr{background:rgb(var(--cy));border-color:rgb(var(--cy));color:#fff}
+.th{width:36px;height:36px;border-radius:50%;border:1px solid rgb(var(--ln)/.18);background:rgb(var(--sf))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:4px;flex-wrap:wrap;margin:0 0 16px;padding:6px;border:1px solid rgb(var(--ln)/.1);border-radius:12px;background:rgb(var(--sf)/.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+nav a{padding:7px 14px;border-radius:8px;color:rgb(var(--mu));text-decoration:none;font-size:14px;font-weight:500}
+nav a:hover{background:rgb(var(--cy)/.1);color:rgb(var(--cy))}nav a.act{background:rgb(var(--cy));color:#fff}
+.guide{margin:0 0 16px;padding:4px 16px;border:1px solid rgb(var(--cy)/.25);border-radius:12px;background:rgb(var(--cy)/.05)}
+.guide ol{margin:6px 0 10px;padding-left:20px;color:rgb(var(--mu));font-size:14px}.guide li{margin:3px 0}.guide b{color:rgb(var(--tx))}
+.fb{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px;padding:12px 16px;border:1px solid rgb(var(--ln)/.1);border-radius:12px;background:rgb(var(--sf));font-size:14px}
+.fb .lb{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:rgb(var(--mu))}
+.fb label{display:inline-flex;gap:6px;align-items:center}
+.fb .r{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+select,input[type=search]{background:rgb(var(--bg));border:1px solid rgb(var(--ln)/.2);border-radius:8px;padding:6px 10px}
+input[type=checkbox]{accent-color:rgb(var(--cy));width:16px;height:16px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:16px}
+.p{grid-column:span 12;padding:20px;border:1px solid rgb(var(--ln)/.1);border-radius:12px;background:rgb(var(--sf));box-shadow:0 1px 2px rgb(var(--ln)/.05);min-width:0}
+.q{font-size:12px;font-weight:700;color:rgb(var(--cy));margin-bottom:2px}
+.p h2{margin:0 0 12px;font-size:17px;font-weight:700}
+.p h2 small{font-weight:500;color:rgb(var(--mu));margin-left:8px;font-size:12.5px;padding:2px 8px;border-radius:99px;background:rgb(var(--ln)/.06)}
+.s8{grid-column:span 8}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}
+.kp{grid-column:span 2;padding:16px;border-top:3px solid rgb(var(--cy))}
+.kp.w{border-top-color:rgb(var(--au))}.kp.m{border-top-color:rgb(var(--mg))}
+.kp .l{font-size:12.5px;color:rgb(var(--mu));font-weight:500}
+.n{font:700 clamp(26px,3vw,34px)/1.15 JetBrains Mono,ui-monospace,monospace;color:rgb(var(--cy));margin:6px 0 2px}
+.n small{font-size:.5em;margin-left:3px;opacity:.8}
+.kp .d{font-size:12px;color:rgb(var(--mu))}.kp.w .n{color:rgb(var(--au))}.kp.m .n{color:rgb(var(--mg))}
+.spk{display:block;width:100%;height:24px;color:rgb(var(--cy));margin-top:6px}
+.tip{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:4px;border-radius:50%;border:1px solid rgb(var(--ln)/.3);font-size:10px;font-weight:700;cursor:help;position:relative;vertical-align:1px}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;z-index:30;left:50%;top:20px;transform:translateX(-30%);width:230px;padding:8px 10px;border-radius:8px;background:rgb(var(--tx));color:rgb(var(--bg));font-size:12px;font-weight:400;line-height:1.4;text-align:left}
+.seg{display:inline-flex;border:1px solid rgb(var(--ln)/.18);border-radius:99px;padding:3px;float:right}
+.seg button{border:0;background:none;padding:4px 14px;border-radius:99px;font-size:13px;color:rgb(var(--mu))}
+.seg button[aria-pressed=true]{background:rgb(var(--cy));color:#fff}
+.cv{position:relative;height:330px}
+.sc{display:flex;align-items:center;gap:14px;margin-top:14px}
+.sc span{font:600 12px JetBrains Mono,ui-monospace,monospace;color:rgb(var(--mu))}
+input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:4px;border-radius:4px;background:rgb(var(--cy)/.3);outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:rgb(var(--sf));border:3px solid rgb(var(--cy))}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:rgb(var(--sf));border:3px solid rgb(var(--cy))}
+.yr{font:800 52px/1 JetBrains Mono,ui-monospace,monospace;color:rgb(var(--au))}
+.rv{font:700 40px/1.2 JetBrains Mono,ui-monospace,monospace;color:rgb(var(--cy));margin:8px 0}.rv small{font-size:.5em}
+.ctl{display:flex;gap:6px;margin:6px 0 10px}.ctl button{flex:1}
+.rw{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgb(var(--ln)/.1);font-size:14px}
+.rw b{font-weight:700}.pos{color:rgb(var(--cy))}.neg{color:rgb(var(--mg))}
+.cmp{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgb(var(--ln)/.04);font-size:13.5px}
+.cmp .rw:first-child{border:0;padding-top:0}
+.nt{font-size:12.5px;color:rgb(var(--mu));margin:10px 0 0;min-height:20px}
+.gs{display:flex;gap:20px;justify-content:space-around;flex-wrap:wrap}
+.gw{position:relative;width:140px;text-align:center}
+.gw svg{width:140px;height:140px;transform:rotate(-90deg)}
+.gw circle{fill:none;stroke-width:9;stroke-linecap:round}.gw .b{stroke:rgb(var(--ln)/.08)}
+.gw .f{stroke-dasharray:0 276.46;transition:stroke-dasharray 1.8s cubic-bezier(.2,.8,.2,1)}
+.on .gw .f{stroke-dasharray:calc(var(--p)*2.7646px) 276.46}
+.gv{position:absolute;inset:0 0 28px;display:grid;place-content:center;font:700 24px JetBrains Mono,ui-monospace,monospace}
+.gw p{margin:6px 0 0;font-size:13px;color:rgb(var(--mu))}
+.gap{margin:18px 0 0;padding:12px 14px;border-left:3px solid rgb(var(--mg));background:rgb(var(--mg)/.07);font-size:14px;border-radius:0 8px 8px 0}
+.bar{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:6px 0 18px;background:rgb(var(--ln)/.08)}.bar i{display:block}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tl div{padding:12px;border:1px solid rgb(var(--ln)/.1);border-radius:10px;background:rgb(var(--bg))}
+.tl b{display:block;font:700 20px JetBrains Mono,ui-monospace,monospace;color:rgb(var(--cy))}
+.tl small{display:block;color:rgb(var(--mu));font-size:12.5px;margin-top:2px}
+.tg{display:grid;gap:10px}
+.tg button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:1px solid rgb(var(--ln)/.1);border-radius:10px;background:rgb(var(--bg));transition:border-color .2s}
+.tg button:hover{border-color:rgb(var(--au))}
+.tg b{font-weight:700;font-size:17px;color:rgb(var(--au));min-width:48px}.tg span{font-size:13.5px;line-height:1.35}
+.tg em{font-weight:700;font-size:13px;font-style:normal;margin-left:auto}
+.yo{display:flex;align-items:center;gap:3px;height:120px;border-top:1px dashed rgb(var(--ln)/.2);border-bottom:1px dashed rgb(var(--ln)/.2)}
+.yo button{flex:1;min-width:0;border:0;padding:0;border-radius:2px;background:rgb(var(--cy))}
+.yo button.ng{background:rgb(var(--mg))}.yo button.sl{background:rgb(var(--au));outline:2px solid rgb(var(--au)/.4)}
+.yo button.gp{height:2px;opacity:.35;background:rgb(var(--mu))}
+.ax{display:flex;justify-content:space-between;font:12px JetBrains Mono,ui-monospace,monospace;color:rgb(var(--mu));margin-top:6px}
+.tw{overflow:auto;max-height:420px;border:1px solid rgb(var(--ln)/.1);border-radius:10px}
+table{width:100%;border-collapse:collapse;font:13px JetBrains Mono,ui-monospace,monospace}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid rgb(var(--ln)/.08);white-space:nowrap}
+th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+th{position:sticky;top:0;background:rgb(var(--bg));cursor:pointer;font-weight:700;user-select:none}
+th[data-s]::after{content:" " attr(data-s);color:rgb(var(--cy))}
+tr.na td{color:rgb(var(--mu));font-style:italic}tbody tr{cursor:pointer}tr:hover td{background:rgb(var(--cy)/.06)}
+tr.sel td{background:rgb(var(--au)/.14);font-weight:600}
+details{border-top:1px solid rgb(var(--ln)/.1);padding:10px 0}.guide details{border:0}
+summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:rgb(var(--mu));font-size:14px;max-width:90ch}
+.src{font-size:12px;color:rgb(var(--mu));margin:10px 0 0}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid rgb(var(--ln)/.1);font-size:12.5px;color:rgb(var(--mu));display:grid;gap:8px}footer p{margin:0;max-width:110ch}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:none;width:42px;height:42px;border-radius:50%;border:0;background:rgb(var(--cy));color:#fff;font-size:18px;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+@media (max-width:980px){.s8,.s4,.s5,.s7{grid-column:span 12}.kp{grid-column:span 4}}
+@media (max-width:560px){.kp{grid-column:span 6}.cv{height:260px}main{padding:16px 14px 32px}.seg{float:none;margin-bottom:10px}nav{overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.top,nav,.fb,.tools,.guide,.ctl,.sc,#up,.seg,.cmp{display:none!important}body{background:#fff}.p{box-shadow:none;break-inside:avoid}}
+
+/* 2060 skin */
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgb(var(--cy)/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--cy)/.06) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(70% 60% at 50% 15%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 15%,#000,transparent)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:rgb(var(--bg))}
+body{background-image:radial-gradient(55% 45% at 85% -5%,rgb(var(--vi)/.22),transparent),radial-gradient(45% 40% at -5% 35%,rgb(var(--cy)/.14),transparent);background-attachment:fixed}
+.top{background:rgb(var(--sf)/.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgb(var(--cy)/.22)}
+.brand i{color:rgb(var(--bg));box-shadow:0 0 14px rgb(var(--cy)/.6)}
+h1{font-weight:700;background:linear-gradient(100deg,rgb(var(--tx)),rgb(var(--cy)) 60%,rgb(var(--vi)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.live i{box-shadow:0 0 10px rgb(var(--cy))}
+.p{position:relative;border:1px solid rgb(var(--cy)/.22);border-radius:6px 22px 6px 22px;background:linear-gradient(155deg,rgb(var(--sf)/.78),rgb(var(--sf)/.4));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 30px rgb(var(--cy)/.05)}
+.p:hover,.p:focus-within{z-index:5}
+.p::after{content:"";position:absolute;top:0;left:14px;right:14px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,rgb(var(--cy)),transparent) -100% 0/40% 100% no-repeat;animation:swp 7s linear infinite}
+@keyframes swp{to{background-position:200% 0}}
+.kp{border-top-width:1px}
+.n,.rv,.yr{text-shadow:0 0 18px color-mix(in srgb,currentColor 45%,transparent)}
+.spk{filter:drop-shadow(0 0 4px rgb(var(--cy)/.7))}
+.bt,.fb button,.chips button{background:rgb(var(--cy)/.1);border-color:rgb(var(--cy)/.35);color:rgb(var(--cy))}
+.bt:hover,.fb button:hover,.chips button:hover{background:rgb(var(--cy)/.2);box-shadow:0 0 12px rgb(var(--cy)/.35)}
+.chips button[aria-pressed=true],.bt.pr,.seg button[aria-pressed=true],nav a.act{background:rgb(var(--cy)/.2);color:rgb(var(--cy));border-color:rgb(var(--cy));box-shadow:0 0 14px rgb(var(--cy)/.4)}
+.th,.seg{border-color:rgb(var(--cy)/.35)}.th{background:rgb(var(--sf)/.5)}
+nav{border-radius:99px;border-color:rgb(var(--cy)/.25);background:rgb(var(--sf)/.7)}nav a{border-radius:99px}
+.fb,.guide{border-color:rgb(var(--cy)/.22);border-radius:14px;background:rgb(var(--sf)/.55)}
+.tl div,.tg button{background:rgb(var(--sf)/.45);border-color:rgb(var(--cy)/.18);border-radius:4px 14px 4px 14px}
+.tg button:hover{background:rgb(var(--au)/.08)}.cmp{background:rgb(var(--cy)/.07)}
+.tw{border-color:rgb(var(--cy)/.2)}th{color:rgb(var(--cy))}
+.tip{border-color:rgb(var(--cy)/.5);color:rgb(var(--cy))}
+.tip:hover::after,.tip:focus::after{background:rgb(var(--bg));color:rgb(var(--tx));border:1px solid rgb(var(--cy)/.5);box-shadow:0 0 18px rgb(var(--cy)/.25)}
+input[type=range]{background:linear-gradient(90deg,rgb(var(--cy)),rgb(var(--vi)))}
+input[type=range]::-webkit-slider-thumb{background:rgb(var(--bg));border:2px solid rgb(var(--au));box-shadow:0 0 14px rgb(var(--au)/.8)}
+input[type=range]::-moz-range-thumb{background:rgb(var(--bg));border:2px solid rgb(var(--au))}
+.gw .f{filter:drop-shadow(0 0 6px currentColor)}
+.yo button{box-shadow:0 0 8px rgb(var(--cy)/.5)}.yo button.ng{box-shadow:0 0 8px rgb(var(--mg)/.5)}.yo button.sl{box-shadow:0 0 12px rgb(var(--au))}.yo button.gp{box-shadow:none}
+#up{color:rgb(var(--bg));box-shadow:0 0 16px rgb(var(--cy)/.6)}
+@media print{:root:root:root{--bg:255 255 255;--sf:255 255 255;--tx:11 21 48;--mu:78 94 134;--cy:0 100 140;--ln:0 0 0}html::before,body::before,.p::after{display:none}.p{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}h1{color:rgb(var(--tx));background:none}}
+.pg{animation:pgin .4s ease}@keyframes pgin{from{opacity:0;transform:translateY(10px)}}
+@media print{.pg[hidden]{display:block}}
+
+/* cover + power background */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html::after{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,rgb(var(--cy)/.22),transparent 70%),radial-gradient(35% 35% at 80% 20%,rgb(var(--vi)/.3),transparent 70%),radial-gradient(40% 40% at 60% 85%,rgb(var(--mg)/.16),transparent 70%);animation:aur 20s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(5%,3%,0) rotate(7deg) scale(1.1)}}
+body::after{content:"";position:fixed;left:-60%;right:-60%;bottom:-8vh;height:52vh;z-index:-1;pointer-events:none;background-image:linear-gradient(rgb(var(--cy)/.2) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--cy)/.2) 1px,transparent 1px);background-size:70px 70px;transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);animation:flr 4s linear infinite}
+@keyframes flr{to{background-position:0 70px}}
+.cover{position:relative;display:grid;grid-template-columns:1.5fr .8fr;gap:28px;align-items:center;margin:0 0 20px;padding:38px 36px;border:1px solid rgb(var(--cy)/.28);border-radius:8px 32px 8px 32px;background:linear-gradient(135deg,rgb(var(--sf)/.7),rgb(var(--sf)/.28));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 60px rgb(var(--cy)/.12),inset 0 0 80px rgb(var(--vi)/.1);overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgb(var(--cy)/.045) 0 1px,transparent 1px 4px)}
+.cover::after{content:"";position:absolute;left:0;right:0;top:-140px;height:120px;pointer-events:none;background:linear-gradient(transparent,rgb(var(--cy)/.14),transparent);animation:beam 6s linear infinite}
+@keyframes beam{to{top:100%}}
+.cl{position:relative;z-index:1}
+.cover .ey{font-size:12.5px;letter-spacing:.14em}
+.cover h1{margin:6px 0 0;font-size:clamp(36px,6.4vw,76px);line-height:1;letter-spacing:-.035em;background:linear-gradient(100deg,rgb(var(--cy)),rgb(var(--tx)) 25%,rgb(var(--vi)) 50%,rgb(var(--mg)) 75%,rgb(var(--cy)));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 8s linear infinite;filter:drop-shadow(0 0 22px rgb(var(--cy)/.35))}
+@keyframes shim{to{background-position:200% 0}}
+.cover .sub{font-size:16px;margin-top:14px}.cover .tools{margin-top:22px}
+.orb{position:relative;z-index:1;width:min(300px,64vw);aspect-ratio:1;justify-self:center}
+.orb::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgb(var(--cy)/.22),transparent 70%)}
+.orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orb circle,.orb g{fill:none;transform-box:view-box;transform-origin:150px 150px}
+.r1{stroke:rgb(var(--cy)/.6);stroke-width:2;stroke-dasharray:1 9;animation:spin 60s linear infinite}
+.r2{stroke:rgb(var(--vi));stroke-width:3;stroke-dasharray:90 30 30 30;animation:spin 24s linear infinite reverse;filter:drop-shadow(0 0 6px rgb(var(--vi)))}
+.r3{stroke:rgb(var(--cy));stroke-width:1.5;stroke-dasharray:240 360;animation:spin 14s linear infinite;filter:drop-shadow(0 0 6px rgb(var(--cy)))}
+.o1{animation:spin 9s linear infinite}.o1 circle{fill:rgb(var(--au));filter:drop-shadow(0 0 8px rgb(var(--au)))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.oc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ov{font:700 clamp(44px,6vw,64px)/1 JetBrains Mono,ui-monospace,monospace;color:rgb(var(--cy));text-shadow:0 0 28px rgb(var(--cy)/.6)}
+.ov small{font-size:.45em;margin-left:2px}.ol{margin-top:8px;font-size:12.5px;color:rgb(var(--mu))}
+body:not([data-tab=overview]) .cover{grid-template-columns:1fr;padding:14px 22px}
+body:not([data-tab=overview]) .cover .orb,body:not([data-tab=overview]) .cover .sub{display:none}
+body:not([data-tab=overview]) .cover h1{font-size:clamp(22px,3.4vw,32px)}
+body:not([data-tab=overview]) .cover h1 br{display:none}
+body:not([data-tab=overview]) .cover .tools{margin-top:10px}
+@media (max-width:820px){.cover{grid-template-columns:1fr;padding:26px 20px}.orb{width:210px}.p{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media print{#bg,html::after,body::after,.cover::before,.cover::after{display:none}}
+.st3{position:relative;height:min(560px,72vh);min-height:380px;overflow:hidden;cursor:grab;touch-action:pan-y;border:1px solid rgb(var(--cy)/.2);border-radius:6px 22px 6px 22px;background:radial-gradient(70% 80% at 50% 100%,rgb(var(--cy)/.14),transparent),rgb(var(--bg)/.45)}
+.st3:active{cursor:grabbing}.st3 canvas{display:block;width:100%;height:100%}
+.tt3{position:absolute;display:none;pointer-events:none;padding:8px 10px;border-radius:8px;background:rgb(var(--bg)/.92);border:1px solid rgb(var(--cy)/.5);box-shadow:0 0 18px rgb(var(--cy)/.3);font:12px JetBrains Mono,ui-monospace,monospace;white-space:nowrap}
+.ctl3{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.sr{margin-top:16px;padding:14px 16px;border:1px solid rgb(var(--cy)/.22);border-radius:6px 18px 6px 18px;background:rgb(var(--sf)/.5)}
+.sr .sh{font-weight:600;margin-bottom:8px}.sr .sh small{font-weight:400;color:rgb(var(--mu));margin-left:8px;font-size:12px}
+.sg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.sl{font-size:12px;color:rgb(var(--mu));min-width:96px}
+.sg a{padding:5px 12px;border-radius:99px;border:1px solid rgb(var(--cy)/.35);background:rgb(var(--cy)/.08);color:rgb(var(--cy));text-decoration:none;font-size:13px}
+.sg a:hover{background:rgb(var(--cy)/.2);box-shadow:0 0 12px rgb(var(--cy)/.35)}
+.sg a.nw{border-color:rgb(var(--vi)/.45);background:rgb(var(--vi)/.1);color:rgb(var(--vi))}
+.rf{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.rf a{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 12px;border:1px solid rgb(var(--cy)/.18);border-radius:4px 12px 4px 12px;background:rgb(var(--sf)/.45);color:rgb(var(--tx));text-decoration:none;font-size:13.5px}
+.rf a:hover{border-color:rgb(var(--au))}.rf small{color:rgb(var(--mu));margin-left:auto}
+.bd{font:600 11px JetBrains Mono,ui-monospace,monospace;padding:2px 8px;border-radius:99px;background:rgb(var(--au)/.15);color:rgb(var(--au))}
+.p::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,-50%),rgb(var(--cy)/.13),transparent 60%);opacity:0;transition:opacity .3s}.p:hover::before{opacity:1}
+</style></head>
+<body data-tab="overview"><canvas id="bg" aria-hidden="true"></canvas><div class="top"><div><div class="brand"><i>Y</i>YangzhiUUM <span>Labour market dashboard</span></div><span class="brand"><span>Economy › Labour market › Participation</span></span></div></div>
+<main>
+<div class="bn">Student project built from a Group 7 report. It is not an official DOSM, Government of Malaysia or university publication.</div>
+<div class="bc">Home / Economy / Labour market / <b>Labour force participation</b></div>
+<header class="cover">
+ <div class="cl"><div class="ey">Labour market intelligence · DOSM</div>
+ <h1>Malaysia <br>labour force <br>participation</h1>
+ <p class="sub">Who is available to work, how that has shifted since 1990, and where the labour market stands in June 2026. Source: DOSM Labour Force Survey.</p>
+ <div class="tools"><div class="live"><i></i>Signal stable, as of Jun 2026</div><button class="bt" id="dl">⬇ Download CSV</button><button class="th" id="th" aria-label="Switch light or dark theme">◐</button></div></div>
+ <div class="orb" aria-hidden="true"><svg viewBox="0 0 300 300"><circle class="r1" cx="150" cy="150" r="142"/><circle class="r2" cx="150" cy="150" r="120"/><circle class="r3" cx="150" cy="150" r="96"/><g class="o1"><circle cx="150" cy="8" r="5"/></g></svg><div class="oc"><div class="ov"><span data-v="70.9" data-d="1">70.9</span><small>%</small></div><div class="ol">Participation rate, Q2 2026</div></div></div>
+</header>
+
+<nav role="tablist" aria-label="Dashboard pages"><a href="#overview" role="tab" data-t="overview">Overview</a><a href="#trends" role="tab" data-t="trends">Trends</a><a href="#view3d" role="tab" data-t="view3d">3D view</a><a href="#gender" role="tab" data-t="gender">Gender and jobs</a><a href="#data" role="tab" data-t="data">Data table</a><a href="#method" role="tab" data-t="method">Methodology</a><a href="#sources" role="tab" data-t="sources">Sources</a></nav>
+
+<div class="pg" id="pg-overview">
+<section class="grid" id="g">
+ <div class="p kp"><div class="l">LFPR 2025<span class="tip" tabindex="0" data-tip="Labour force participation rate: the share of the working-age population (15–64) that is employed or actively seeking work.">?</span></div><div class="n"><span data-v="70.8" data-d="1">70.8</span><small>%</small></div><div class="d">Record high in series</div><svg class="spk" id="sp" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+ <div class="p kp"><div class="l">LFPR Q2 2026</div><div class="n"><span data-v="70.9" data-d="1">70.9</span><small>%</small></div><div class="d">Stable through Q2</div></div>
+ <div class="p kp"><div class="l">Labour force, Jun 2026<span class="tip" tabindex="0" data-tip="Employed persons plus unemployed persons who are actively seeking work.">?</span></div><div class="n"><span data-v="17.34" data-d="2">17.34</span><small>M</small></div><div class="d">persons</div></div>
+ <div class="p kp"><div class="l">Employed, Jun 2026</div><div class="n"><span data-v="16.83" data-d="2">16.83</span><small>M</small></div><div class="d">persons</div></div>
+ <div class="p kp w"><div class="l">Unemployment, Jun 2026<span class="tip" tabindex="0" data-tip="Unemployed persons as a share of the labour force.">?</span></div><div class="n"><span data-v="3.0" data-d="1">3.0</span><small>%</small></div><div class="d">517,800 persons</div></div>
+ <div class="p kp m"><div class="l">Male–female gap<span class="tip" tabindex="0" data-tip="Male LFPR minus female LFPR, in percentage points (pp).">?</span></div><div class="n"><span data-v="25.6" data-d="1">25.6</span><small>pp</small></div><div class="d">82.9% vs 57.3%</div></div>
+</section>
+<div class="fb"><span class="lb">Period</span><label>From <select id="ff"></select></label><label>to <select id="ft"></select></label><button id="rs">Reset</button><span class="chips" id="cr"><button data-a="1990" data-b="1999">1990s</button><button data-a="2000" data-b="2009">2000s</button><button data-a="2010" data-b="2019">2010s</button><button data-a="2020" data-b="2025">2020–25</button><button data-a="2016" data-b="2025">Last 10 years</button></span><span id="ps" style="color:rgb(var(--mu));font-size:13px;flex-basis:100%"></span>
+ <div class="r"><span class="lb">Chart layers</span><label><input type="checkbox" id="oa" checked> Average line</label><label><input type="checkbox" id="ow" checked> Modelled points</label><label><input type="checkbox" id="om"> 3-year moving average</label><label>Shading <select id="sh"><option value="none">None</option><option value="ev">Turning-point events</option></select></label><label><input type="checkbox" id="op"> Trend projection to 2030</label></div>
+ <div class="r" id="pjr" hidden><span class="lb">Projection</span><label>Fit window <select id="pw"><option value="2009">2009–2025 (recovery era)</option><option value="2016" selected>2016–2025 (last 10 years)</option><option value="2021">2021–2025 (last 5 years)</option></select></label><span id="pj" class="nt" style="margin:0;min-height:0"></span></div></div>
+<section class="grid">
+ <div class="p s8" id="tr">
+  <div class="seg" role="group" aria-label="Chart measure"><button id="mp" aria-pressed="true">Participation rate</button><button id="ml" aria-pressed="false">Labour force</button></div>
+  <div class="q">How has participation moved?</div><h2>Trajectory 1990–2025</h2>
+  <div class="cv"><canvas id="c1" role="img" aria-label="Line chart of Malaysia labour force participation rate, 1990 to 2025"></canvas></div>
+  <div class="sc"><span>1990</span><input type="range" id="yr" min="1990" max="2025" value="2025" aria-label="Select year"><span>2025</span></div>
+  <p class="src">Source: DOSM Labour Force Survey via OpenDOSM. 34 annual observations; 1991 and 1994 are unavailable. <button class="bt" id="pg" style="margin-left:8px">Save chart as PNG</button></p>
+ </div>
+ <div class="p s4">
+  <div class="q">What happened in one year?</div><h2>Time scanner</h2>
+  <div class="yr" id="ry">2025</div>
+  <div class="ctl"><button class="bt" id="pv" aria-label="Previous year">◀</button><button class="bt pr" id="pl">▶ Play</button><button class="bt" id="nx" aria-label="Next year">▶</button></div>
+  <div class="rv" id="rv">70.8<small>%</small></div>
+  <div class="rw"><span>Labour force</span><b id="rf"></b></div>
+  <div class="rw"><span>Change on previous year</span><b id="rd"></b></div>
+  <div class="rw"><span>Versus 34-year average</span><b id="ra"></b></div>
+  <p class="nt" id="rn"></p>
+  <div class="cmp"><div class="rw"><span>Compare with <select id="cy" aria-label="Comparison year"></select></span></div><div class="rw"><span>Participation difference</span><b id="rc"></b></div><div class="rw"><span>Labour force difference</span><b id="rl"></b></div><div class="rw"><span>Average change per year</span><b id="rp"></b></div><div class="rw"><span>Labour force growth per year</span><b id="rq"></b></div></div>
+ </div>
+</section>
+</div>
+<div class="pg" id="pg-trends" hidden>
+<section class="grid">
+ <div class="p s7">
+  <div class="q">Which years rose or fell?</div><h2>Yearly change in participation<small>click a bar to scan that year</small></h2>
+  <div class="yo" id="yo"></div>
+  <div class="ax"><span>1990</span><span>2000</span><span>2010</span><span>2025</span></div>
+  <p class="nt">Cyan is a rise, pink is a fall, dashes are years with no DOSM observation (1991, 1994). Gaps are missing data, not zero participation.</p>
+ </div>
+ <div class="p s5">
+  <div class="q">What were the big moments?</div><h2>Turning points</h2>
+  <div class="tg" id="tp"></div>
+  <p class="nt">Timing overlaps with events but does not prove they caused the move.</p>
+ </div>
+ <div class="p"><div class="q">How do decades compare?</div><h2>Average by decade<small>derived</small></h2><div class="cv" style="height:270px"><canvas id="c2" role="img" aria-label="Bar chart of average participation rate by decade"></canvas></div><p class="src">Averages of available DOSM annual values (1991 and 1994 excluded). The axis starts at 60%.</p></div>
+</section>
+</div>
+<div class="pg" id="pg-gender" hidden>
+<section class="grid">
+ <div class="p s5" id="gp">
+  <div class="q">Who participates?</div><h2>Who participates<small>June 2026</small></h2>
+  <div class="gs">
+   <div class="gw"><svg viewBox="0 0 120 120" style="color:rgb(var(--cy))"><circle class="b" cx="60" cy="60" r="44"/><circle class="f" cx="60" cy="60" r="44" style="--p:82.9;stroke:rgb(var(--cy))"/></svg><div class="gv">82.9%</div><p>Male LFPR</p></div>
+   <div class="gw"><svg viewBox="0 0 120 120" style="color:rgb(var(--mg))"><circle class="b" cx="60" cy="60" r="44"/><circle class="f" cx="60" cy="60" r="44" style="--p:57.3;stroke:rgb(var(--mg))"/></svg><div class="gv">57.3%</div><p>Female LFPR</p></div>
+  </div>
+  <div class="gap">Housework and family responsibilities explain <b>43.3%</b> of people outside the labour force. The 25.6-point gap is unused labour supply.</div>
+ </div>
+ <div class="p s7">
+  <div class="q">How many have jobs?</div><h2>Jobs in June 2026</h2>
+  <div style="font-size:13px;color:rgb(var(--mu))">Labour force 17.34M</div>
+  <div class="bar" role="img" aria-label="97 percent employed, 3 percent unemployed"><i style="width:97%;background:rgb(var(--cy))"></i><i style="width:3%;background:rgb(var(--mg))"></i></div>
+  <div class="tl">
+   <div><b>68.8%</b><small>Employment-to-population ratio</small></div>
+   <div><b class="neg">+4,400</b><small>Unemployed, May 513,400 to June 517,800</small></div>
+   <div><b>2.9→3.0%</b><small>Unemployment rate, Q2 2026 move</small></div>
+   <div><b class="pos">−8,100</b><small>Unemployed persons versus a year earlier</small></div>
+   <div><b class="pos">+1.1%</b><small>Employment growth, year on year (+0.2% on the quarter)</small></div>
+  </div>
+ </div>
+ <div class="p">
+  <div class="q">What does it mean for investors?</div><h2>Reading the signal for investors</h2>
+  <div class="tl">
+   <div><b>+4.6 pp</b><small>2025 LFPR above the 1990–2025 DOSM average of 66.2%</small></div>
+   <div><b class="neg">35.2%</b><small>Skill-related underemployment among tertiary-educated workers, Q2 2026</small></div>
+   <div><b>RM46.5</b><small>Labour productivity per hour, Q2 2026</small></div>
+   <div><b class="pos">Cautiously positive</b><small>A large, active workforce, but not an unconditional investment case. Check vacancies, wages, productivity and skills match.</small></div>
+  </div>
+ </div>
+</section>
+</div>
+<div class="pg" id="pg-data" hidden>
+<section class="grid">
+ <div class="p" id="dt"><div class="q">Where can I see the numbers?</div><h2>Annual data table<small>click a column to sort, a row to scan</small></h2>
+  <div class="fb" style="margin-bottom:12px"><label>Search year <input type="search" id="tq" placeholder="e.g. 2008"></label><label>Source <select id="tsrc"><option value="">All</option><option value="DOSM">DOSM</option><option value="World Bank/ILO model only">World Bank/ILO model only</option></select></label><button id="cp">Copy as CSV</button><span id="tn" style="color:rgb(var(--mu));font-size:13px"></span><span id="cs" aria-live="polite" style="color:rgb(var(--mu));font-size:13px"></span></div>
+  <div class="tw"><table><thead><tr><th data-k="0">Year</th><th data-k="1">LFPR (%)</th><th data-k="2">Labour force (000s)</th><th data-k="3">Change (pp)</th><th>Source</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="sr" id="srt"></div>
+  <p class="src">Source: DOSM Labour Force Survey, OpenDOSM annual principal labour force statistics (data as of 2025).</p></div>
+</section>
+</div>
+<div class="pg" id="pg-method" hidden>
+<div class="guide"><details open><summary>How to use this dashboard</summary>
+<ol><li><b>Choose a period</b> with the From/to menus or a quick range, then switch chart layers on or off.</li>
+<li><b>Scan any year</b> by clicking the chart, a bar, a turning point or a table row, dragging the slider, or pressing Play.</li>
+<li><b>Compare two years</b> in the Time scanner panel.</li>
+<li><b>Take the data with you</b> using Download CSV or Save chart as PNG. Hover the ? icons for plain-language definitions.</li></ol>
+<details><summary>Glossary</summary><p><b>LFPR</b>: labour force participation rate, the labour force as a share of the working-age population (ages 15–64). <b>pp</b>: percentage points, the simple difference between two percentages. <b>Labour force</b>: employed plus unemployed persons who are actively seeking work. <b>Unemployment rate</b>: unemployed persons as a share of the labour force.</p></details></details></div>
+<section class="grid">
+ <div class="p" id="mt"><div class="q">How is it measured?</div><h2>Methodology and data notes</h2>
+  <details open><summary>What the indicator measures</summary><p>LFPR = labour force ÷ working-age population (ages 15–64) × 100. The labour force is employed plus unemployed persons who are actively seeking work, so LFPR measures participation, not the share of people with jobs.</p></details>
+  <details><summary>How DOSM collects it</summary><p>DOSM’s Labour Force Survey is a probability-sampled household survey. Results come out monthly, quarterly and annually. DOSM may rebase the series when new population estimates or census benchmarks arrive, which revises earlier figures.</p></details>
+  <details><summary>Limits to keep in mind</summary><p>LFPR is a survey estimate with sampling variability. It counts the quantity of work, not its quality: someone who worked briefly for pay still counts as employed. The labour force rose 8.7% from 2009 to 2010 (11.315M to 12.304M); the table shows the change but not its cause.</p></details>
+  <details><summary>Why 1991 and 1994 are blank</summary><p>DOSM has no annual observation for these years because of sample-data limits. They are missing data, not zero participation. The World Bank/ILO modelled values use ages 15+ and are never mixed into DOSM figures.</p></details>
+ </div>
+</section>
+</div>
+<div class="pg" id="pg-view3d" hidden>
+<section class="grid"><div class="p">
+ <div class="seg" role="group" aria-label="3D measure"><button id="v1" aria-pressed="true">Participation</button><button id="v2" aria-pressed="false">Labour force</button><button id="v3" aria-pressed="false">Both rows</button></div>
+ <div class="q">What does the whole series look like?</div><h2>3D participation landscape<small>drag to rotate, click a bar to scan that year</small></h2>
+ <div class="st3" id="st3"><canvas id="c3" role="img" aria-label="3D bar chart of participation rate by year, 1990 to 2025"></canvas><div class="tt3" id="tt3"></div></div>
+ <div class="ctl3"><button class="bt" id="ar">❚❚ Auto-rotate</button><button class="bt" id="rv3">Reset view</button><button class="bt" id="tl3">▶ Time-lapse</button><button class="bt" id="pj3">Show projection (illustrative)</button><span class="nt" id="rd3" style="margin:0"></span></div>
+ <div class="sr" id="sr3"></div>
+ <p class="src">Bar height is the DOSM value for each year. Participation is drawn from 55%, so heights exaggerate small differences. Flat pink markers are 1991 and 1994, where DOSM has no observation (missing data, not zero). The gold plane is the 66.2% average.</p>
+</div></section></div>
+<div class="pg" id="pg-sources" hidden>
+<section class="grid">
+ <div class="p s7"><div class="q">Where can I check a year?</div><h2>Find sources for a year<small>or tap a bar in 3D view or a row in the data table</small></h2>
+  <label style="font-size:14px">Year <select id="sy" aria-label="Year"></select></label><div class="sr" id="srm" style="margin-top:12px"></div></div>
+ <div class="p s5"><div class="q">Can I trust these links?</div><h2>How these links work</h2>
+  <details open><summary>Where the links go</summary><p>Each button opens the publisher’s own website, or a Google results page limited to that site, in a new tab. This dashboard does not copy or republish any article text.</p></details>
+  <details><summary>Why the search is not live here</summary><p>A published page cannot call search engines or news sites itself, because browser security blocks it. The search runs in your own browser tab after you tap a link.</p></details>
+  <details><summary>What “checked” means</summary><p>Library links either appeared in search results while this page was built (December 2026) or are cited in the Group 7 report and were not re-checked. Open the original before you rely on it.</p></details>
+  <details><summary>Order of trust</summary><p>DOSM and Bank Negara Malaysia first, other government sources next, then mainstream news. Articles can be paywalled or removed. The numbers in this dashboard come from the Group 7 report, not from these links.</p></details></div>
+ <div class="p"><div class="q">What has already been checked?</div><h2>Reference library<small>government, central bank, international and news</small></h2>
+  <label style="font-size:14px">Show <select id="rfl" aria-label="Filter by type"><option value="">All types</option><option>Government</option><option>Central bank</option><option>International</option><option>News</option></select></label><ul class="rf" id="rl"></ul></div>
+</section></div>
+<footer>
+ <p>The two pink diamonds on the trajectory chart are World Bank/ILO modelled estimates for ages 15+ (1991: 56.32%, 1994: 57.40%). They use a different denominator from DOSM’s ages 15–64 series and are excluded from the average.</p>
+ <p>Sources: DOSM Labour Force Survey and Labour Market Review Q2 2026; OpenDOSM; Bank Negara Malaysia; World Bank. Prepared by Group 7, BEEBK1033 Principles of Macroeconomics, semester A261.</p>
+ <p>Website by YangzhiUUM.</p>
+</footer>
+</main>
+<button id="up" aria-label="Back to top">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+const q=i=>document.getElementById(i),Y=Array.from({length:36},(_,i)=>1990+i);
+const L=[66.5,null,65.9,66.5,null,64.7,66.3,65.6,64.3,64.2,65.4,64.9,64.4,65.2,64.4,63.3,63.1,63.2,62.6,62.9,63.7,64.5,65.6,67.3,67.6,67.9,67.7,68.0,68.3,68.7,68.4,68.6,69.3,70.0,70.6,70.8];
+const F=[7000.2,null,7319.0,7700.1,null,7893.1,8616.0,8784.0,8883.6,9151.5,9556.1,9699.4,9886.2,10239.6,10346.2,10413.4,10628.9,10889.5,11028.1,11315.3,12303.9,12740.7,13221.7,13980.5,14263.6,14518.0,14667.8,14980.1,15280.3,15581.6,15406.0,15532.8,15769.7,16366.8,16903.5,17088.0];
+const W=L.map((_,i)=>i===1?56.32:i===4?57.40:null);
+const V=L.filter(v=>v!=null),avg=V.reduce((a,b)=>a+b,0)/V.length;
+const D=L.map((v,i)=>i&&v!=null&&L[i-1]!=null?+(v-L[i-1]).toFixed(1):null);
+let sel=2025,mode='p',ch,oa=true,om=false,ow=true,shd='none';
+const SR=[[1997,1998,'Asian Financial Crisis'],[2008,2008,'Participation trough'],[2020,2020,'Pandemic']];
+const SH={id:'sh',beforeDatasetsDraw(c){if(shd==='none')return;const{ctx,chartArea:a,scales:{x}}=c;ctx.save();SR.forEach(([s,e,n])=>{let x1=Math.max(a.left,x.getPixelForValue(s-1990-.5)),x2=Math.min(a.right,x.getPixelForValue(e-1990+.5));if(x2<=x1)return;ctx.fillStyle=R('--au',.16);ctx.fillRect(x1,a.top,x2-x1,a.bottom-a.top);ctx.fillStyle=R('--mu',1);ctx.font='10px JetBrains Mono,ui-monospace,monospace';ctx.textAlign='center';ctx.fillText(n,Math.min(a.right-40,Math.max(a.left+40,(x1+x2)/2)),a.top+12)});ctx.restore()}};
+const C=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const R=(v,a)=>`rgba(${C(v).split(' ').join(',')},${a})`;
+const sg=d=>d==null?'—':(d>0?'+':'')+d.toFixed(1)+' pp';
+
+const GLOW={id:'glow',beforeDatasetDraw(c,a){if(a.index===0){c.ctx.save();c.ctx.shadowColor=R('--cy',.9);c.ctx.shadowBlur=14}},afterDatasetDraw(c,a){if(a.index===0)c.ctx.restore()}};
+function PJ(w){const pts=[];for(let i=0;i<36;i++)if(L[i]!=null&&1990+i>=w)pts.push([1990+i,L[i]]);
+ const n=pts.length,mx=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+p[1],0)/n;let sxx=0,sxy=0;pts.forEach(p=>{sxx+=(p[0]-mx)**2;sxy+=(p[0]-mx)*(p[1]-my)});
+ const b=sxy/sxx,a=my-b*mx,sd=Math.sqrt(pts.reduce((t,p)=>t+(p[1]-(a+b*p[0]))**2,0)/(n-2)),T={5:3.18,10:2.31,17:2.13}[n]||2.3,f=y=>a+b*y,e=y=>T*sd*Math.sqrt(1+1/n+(y-mx)**2/sxx);
+ return{b,n,f,lo:y=>f(y)-e(y),hi:y=>f(y)+e(y)}}
+function build(){
+ if(typeof Chart==='undefined')return;
+ ch&&ch.destroy();dec();
+ const P=mode==='p',M=P?L:F.map(v=>v&&v/1000);
+ Chart.defaults.color=R('--mu',1);Chart.defaults.font.family="JetBrains Mono,ui-monospace,monospace";Chart.defaults.font.size=11;
+ const ds=[{label:P?'DOSM LFPR, ages 15–64':'Labour force (million)',data:M,borderColor:R('--cy',1),borderWidth:2.5,tension:.25,pointRadius:2,pointBackgroundColor:R('--cy',1),fill:true,backgroundColor:c=>{const a=c.chart.chartArea;if(!a)return null;const g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,R('--cy',.32));g.addColorStop(1,R('--cy',0));return g}}];
+ if(P){ow&&ds.push({label:'World Bank/ILO modelled, ages 15+',data:W,showLine:false,pointStyle:'rectRot',pointRadius:6,backgroundColor:R('--mg',1),borderColor:R('--mg',1)});
+  oa&&ds.push({label:'DOSM average 66.2%',data:Y.map(()=>avg),borderColor:R('--au',.85),borderDash:[6,5],borderWidth:1.2,pointRadius:0})}
+ if(om){const m=L.map((v,i)=>{if(v==null)return null;const w=[L[i-1],v,L[i+1]].filter(z=>z!=null);return +(w.reduce((p,c)=>p+c,0)/w.length).toFixed(2)});ds.push({label:'3-year moving average (derived)',data:P?m:F.map(v=>v&&v/1000),borderColor:R('--vi',1),borderWidth:2,borderDash:[2,3],pointRadius:0,fill:false,tension:.25})}
+ const PX=P&&fb===35&&q('op').checked,w0=+q('pw').value;
+ q('pjr').hidden=!q('op').checked;
+ if(PX){const m=PJ(w0),fit=Array(41).fill(null),U=Array(41).fill(null),Lo=Array(41).fill(null);
+  for(let i=0;i<41;i++){const y=1990+i;if(y>=w0)fit[i]=+m.f(y).toFixed(2);if(y>=2025){U[i]=+m.hi(y).toFixed(2);Lo[i]=+m.lo(y).toFixed(2)}}
+  ds.push({label:'_u',data:U,borderColor:'transparent',pointRadius:0,fill:false});
+  ds.push({label:'Approx. 95% range',data:Lo,borderColor:'transparent',pointRadius:0,fill:'-1',backgroundColor:R('--au',.16)});
+  ds.push({label:'Linear trend '+w0+'–2030 (illustrative)',data:fit,borderColor:R('--au',1),borderWidth:2,pointRadius:0,fill:false,segment:{borderDash:c=>c.p1DataIndex>35?[7,5]:undefined}});
+  q('pj').textContent=`Trend ${w0}–2025: ${m.b>=0?'+':''}${m.b.toFixed(2)} pp a year. Extended to ${m.f(2030).toFixed(1)}% in 2030 (approx. 95% range ${m.lo(2030).toFixed(1)}–${m.hi(2030).toFixed(1)}%). A statistical illustration, not a DOSM or Bank Negara forecast.`}
+ else q('pj').textContent='Show the Participation rate over the full 1990–2025 period to see the projection.';
+ ds.push({label:'Comparison year',data:Y.map((y,i)=>y===+q('cy').value?(P?L[i]:M[i]):null),showLine:false,pointRadius:8,pointStyle:'rectRot',pointBorderWidth:2,pointBackgroundColor:R('--vi',.25),pointBorderColor:R('--vi',1)});
+ ds.push({label:'Scanner',data:Y.map((y,i)=>y===sel?(P?(L[i]??W[i]):M[i]):null),showLine:false,pointRadius:10,pointHoverRadius:10,pointBorderWidth:2,pointBackgroundColor:R('--au',.25),pointBorderColor:R('--au',1)});
+ ch=new Chart(q('c1'),{type:'line',plugins:[SH,GLOW],data:{labels:PX?[...Y,2026,2027,2028,2029,2030]:Y,datasets:ds},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  onClick:(e,el)=>el.length&&el[0].index<36&&go(Y[el[0].index]),
+  plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,filter:i=>!['Scanner','_u'].includes(i.text)}},tooltip:{filter:t=>!['Scanner','_u','Comparison year'].includes(t.dataset.label),backgroundColor:R('--sf',.96),borderColor:R('--cy',.5),borderWidth:1,titleColor:R('--tx',1),bodyColor:R('--tx',1)}},
+  scales:{x:{min:fa,max:PX?40:fb,grid:{display:false},ticks:{maxTicksLimit:10}},y:{min:P?55:6,max:P?(PX?76:73):18,grid:{color:R('--cy',.1)},ticks:{callback:v=>v+(P?'%':'M')}}}}});
+}
+function scan(){
+ if(!ch)return;const P=mode==='p',s=ch.data.datasets[ch.data.datasets.length-1],i=sel-1990;
+ s.data=Y.map((y,k)=>y===sel?(P?(L[k]??W[k]):(F[k]&&F[k]/1000)):null);ch.update('none');
+}
+function go(y){
+ sel=y;q('yr').value=y;const i=y-1990,v=L[i],f=F[i],d=D[i];
+ q('ry').textContent=y;q('rv').innerHTML=v==null?'N/A':v.toFixed(1)+'<small>%</small>';
+ q('rf').textContent=f==null?'N/A':(f/1000).toFixed(2)+' M';
+ const r=q('rd');r.textContent=sg(d);r.className=d==null?'':d>=0?'pos':'neg';
+ const a=q('ra');a.textContent=v==null?'—':sg(v-avg);a.className=v==null?'':v>=avg?'pos':'neg';
+ q('rn').textContent=v==null?`No DOSM observation for ${y}. This is missing data, not zero participation. The World Bank/ILO model shows ${W[i]}% for ages 15+, which is a different measure.`:'';
+ document.querySelectorAll('#yo button').forEach(b=>b.classList.toggle('sl',+b.dataset.y===y));
+ scan();
+}
+// yearly change bars
+q('yo').innerHTML=Y.slice(1).map((y,k)=>{const d=D[k+1];
+ if(d==null)return `<button class="gp" data-y="${y}" aria-label="${y}: no data"></button>`;
+ const h=Math.max(4,Math.abs(d)*46),t=d>=0?-h/2:h/2;
+ return `<button class="${d<0?'ng':''}" data-y="${y}" aria-label="${y}: ${sg(d)}" title="${y}: ${sg(d)}" style="height:${h}px;transform:translateY(${t}px)"></button>`}).join('');
+q('yo').onclick=e=>{const b=e.target.closest('button');b&&go(+b.dataset.y)};
+// turning points
+const T=[[2008,'Participation trough, 62.6%',''],[1998,'Asian Financial Crisis, 65.6% to 64.3%','−1.3 pp'],[2013,'Strongest rise, 65.6% (2012) to 67.3%','+1.7 pp'],[2020,'Pandemic dip, 68.7% to 68.4%','−0.3 pp'],[2025,'Record high, 70.8%','']];
+q('tp').innerHTML=T.map(t=>`<button data-y="${t[0]}"><b>${t[0]}</b><span>${t[1]}</span><em class="${t[2][0]==='+'?'pos':'neg'}">${t[2]}</em></button>`).join('');
+q('tp').onclick=e=>{const b=e.target.closest('button');b&&go(+b.dataset.y)};
+q('yr').oninput=e=>go(+e.target.value);
+// mode switch
+[['mp','p'],['ml','l']].forEach(([id,m])=>q(id).onclick=()=>{mode=m;q('mp').setAttribute('aria-pressed',m==='p');q('ml').setAttribute('aria-pressed',m==='l');build()});
+// theme
+q('th').onclick=()=>{const r=document.documentElement,dk=(r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';r.dataset.theme=dk?'light':'dark';build()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',build);
+// count-up and gauges
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-v]').forEach(e=>{if(rm)return;const t=+e.dataset.v,dc=+e.dataset.d,s=performance.now();(function f(n){const k=Math.min(1,(n-s)/1400);e.textContent=(t*(1-Math.pow(1-k,3))).toFixed(dc);k<1&&requestAnimationFrame(f)})(s)});
+
+let fa=0,fb=35,ch2,sk=0,sd=1;
+const rows=Y.map((y,i)=>[y,L[i],F[i],D[i],L[i]==null?'World Bank/ILO model only':'DOSM']);
+function dec(){
+ if(typeof Chart==='undefined')return;ch2&&ch2.destroy();
+ const G=[[1990,1999],[2000,2009],[2010,2019],[2020,2025]],A=G.map(([s,e])=>{const v=L.filter((x,i)=>x!=null&&Y[i]>=s&&Y[i]<=e);return +(v.reduce((p,c)=>p+c,0)/v.length).toFixed(1)});
+ ch2=new Chart(q('c2'),{type:'bar',data:{labels:['1990s','2000s','2010s','2020–25'].map((n,i)=>[n,A[i]+'%']),datasets:[{data:A,borderRadius:6,backgroundColor:[R('--vi',.8),R('--mg',.8),R('--cy',.8),R('--au',.9)]}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:R('--sf',.96),borderColor:R('--cy',.5),borderWidth:1,titleColor:R('--tx',1),bodyColor:R('--tx',1)}},scales:{y:{min:60,max:72,grid:{color:R('--cy',.1)},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}});
+}
+function tbl(){
+ const t=q('tq').value.trim();
+ const r=rows.filter(x=>(!t||String(x[0]).includes(t))&&(!q('tsrc').value||x[4]===q('tsrc').value)).sort((p,s)=>{const u=p[sk],v=s[sk];return ((u==null)-(v==null))||(u>v?1:u<v?-1:0)*sd});
+ q('tn').textContent=r.length+' of '+rows.length+' years';q('tb').innerHTML=r.map(x=>`<tr data-y="${x[0]}" class="${x[1]==null?'na':''}${x[0]===sel?' sel':''}"><td>${x[0]}</td><td>${x[1]==null?'N/A':x[1].toFixed(1)}</td><td>${x[2]==null?'N/A':x[2].toLocaleString('en-US',{minimumFractionDigits:1})}</td><td>${x[3]==null?'—':(x[3]>0?'+':'')+x[3].toFixed(1)}</td><td>${x[4]}</td></tr>`).join('');
+}
+document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const k=+h.dataset.k;sd=sk===k?-sd:1;sk=k;document.querySelectorAll('th[data-k]').forEach(t=>t.dataset.s=+t.dataset.k===sk?(sd>0?'▲':'▼'):'');tbl()});
+q('tq').oninput=tbl;
+q('cp').onclick=async()=>{const s=['Year,LFPR_pct,Labour_force_000s,Change_pp,Source',...rows.map(x=>x.map(v=>v==null?'':v).join(','))].join('\n');
+ try{await navigator.clipboard.writeText(s);q('cs').textContent='Copied '+rows.length+' rows as CSV'}catch(e){q('cs').textContent='Copy is blocked in this view. Select the table rows and copy them instead.'}};
+const sf=q('ff'),st=q('ft');
+Y.forEach(y=>{sf.add(new Option(y,y));st.add(new Option(y,y))});sf.value=1990;st.value=2025;
+function rg(){let x=+sf.value,z=+st.value;if(x>z)[x,z]=[z,x];fa=x-1990;fb=z-1990;
+ const i=Y.map((y,k)=>k).filter(k=>k>=fa&&k<=fb&&L[k]!=null),f=i[0],l=i[i.length-1];
+ q('ps').textContent=i.length?`${Y[fa]}–${Y[fb]}: participation ${L[f]}% to ${L[l]}% (${sg(L[l]-L[f])}); labour force ${(F[f]/1000).toFixed(2)}M to ${(F[l]/1000).toFixed(2)}M.`:'No DOSM observation in this period.';build()}
+sf.onchange=st.onchange=rg;q('rs').onclick=()=>{sf.value=1990;st.value=2025;rg()};
+tbl();rg();go(2025);
+</script>
+<script>
+const csv=()=>['Year,LFPR_pct,Labour_force_000s,Change_pp,Source',...rows.map(x=>x.map(v=>v==null?'':v).join(','))].join('\n');
+async function sv(b,n,d){const t=b.textContent;try{const dl=window.claude&&await claude.use('downloads');if(dl)await dl.save({filename:n,data:d});else{const u=URL.createObjectURL(d instanceof Blob?d:new Blob([d],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}b.textContent='✓ Saved'}catch(e){b.textContent=e&&e.code==='declined'?t:'Unavailable here'}setTimeout(()=>b.textContent=t,2200)}
+q('dl').onclick=e=>sv(e.currentTarget,'malaysia-lfpr.csv',csv());
+
+q('pg').onclick=()=>{const c=q('c1'),t=document.createElement('canvas');t.width=c.width;t.height=c.height;const x=t.getContext('2d');x.fillStyle='rgb('+C('--sf').split(' ').join(',')+')';x.fillRect(0,0,t.width,t.height);x.drawImage(c,0,0);const b=q('pg');t.toBlob(bl=>bl&&sv(b,'lfpr-trajectory.png',bl))};
+// chart layers and presets
+q('oa').onchange=e=>{oa=e.target.checked;build()};q('ow').onchange=e=>{ow=e.target.checked;build()};q('om').onchange=e=>{om=e.target.checked;build()};q('sh').onchange=e=>{shd=e.target.value;build()};
+const chips=[...document.querySelectorAll('#cr button')];
+function mk(){const a=Math.min(+sf.value,+st.value),b=Math.max(+sf.value,+st.value);chips.forEach(c=>c.setAttribute('aria-pressed',+c.dataset.a===a&&+c.dataset.b===b))}
+chips.forEach(c=>c.onclick=()=>{sf.value=c.dataset.a;st.value=c.dataset.b;rg();mk()});sf.addEventListener('change',mk);st.addEventListener('change',mk);q('rs').addEventListener('click',mk);
+// scanner: play, step, compare
+const pb=q('pl');let pl;
+function stop(){clearInterval(pl);pl=null;pb.textContent='▶ Play'}
+pb.onclick=()=>{if(pl)return stop();if(sel>=2025)go(1990);pb.textContent='❚❚ Pause';pl=setInterval(()=>{if(sel>=2025)return stop();go(sel+1)},650)};
+q('pv').onclick=()=>{stop();go(Math.max(1990,sel-1))};q('nx').onclick=()=>{stop();go(Math.min(2025,sel+1))};q('yr').addEventListener('input',stop);
+const cy=q('cy');Y.forEach((y,i)=>L[i]!=null&&cy.add(new Option(y,y)));cy.value=1990;
+function cmp(){const i=sel-1990,j=+cy.value-1990,a=q('rc'),b=q('rl'),p=q('rp'),g=q('rq');
+ if(L[i]==null||i===j){a.textContent=b.textContent=p.textContent=g.textContent='—';a.className='';return}
+ const d=L[i]-L[j],f=(F[i]-F[j])/1000,lo=Math.min(i,j),hi=Math.max(i,j),n=hi-lo,pp=(L[hi]-L[lo])/n,cg=(Math.pow(F[hi]/F[lo],1/n)-1)*100;
+ a.textContent=sg(d);a.className=d>=0?'pos':'neg';b.textContent=(f>=0?'+':'')+f.toFixed(2)+' M';
+ p.textContent=(pp>=0?'+':'')+pp.toFixed(2)+' pp';g.textContent=(cg>=0?'+':'')+cg.toFixed(2)+' %'}
+cy.onchange=()=>{cmp();build()};
+const _g=go;go=y=>{_g(y);cmp();tbl()};go(sel);
+q('tb').onclick=e=>{const r=e.target.closest('tr');r&&(stop(),go(+r.dataset.y))};
+q('tsrc').onchange=tbl;
+// sparkline
+{const o=Y.map((y,i)=>[i,L[i]]).filter(p=>p[1]!=null),mn=Math.min(...o.map(p=>p[1])),mx=Math.max(...o.map(p=>p[1]));
+ q('sp').innerHTML='<polyline fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" points="'+o.map(p=>(p[0]/35*100).toFixed(1)+','+(22-(p[1]-mn)/(mx-mn)*20).toFixed(1)).join(' ')+'"/>'}
+// background network
+(function(){const c=q('bg'),x=c.getContext('2d'),rmo=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,P=[],cc='',cv='',k=0,m={x:-999,y:-999};
+function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:Math.min(110,Math.round(W*H/15000))},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,v:i%3==0}))}
+function fr(){if(!(k++%40)){cc=C('--cy').split(' ').join(',');cv=C('--vi').split(' ').join(',')}
+ x.clearRect(0,0,W,H);
+ for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.fillStyle=`rgba(${p.v?cv:cc},.8)`;x.beginPath();x.arc(p.x,p.y,p.v?2:1.4,0,6.283);x.fill()}
+ for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle=`rgba(${cc},${(1-d/130)*.3})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  const d=Math.hypot(a.x-m.x,a.y-m.y);if(d<170){x.strokeStyle=`rgba(${cv},${(1-d/170)*.6})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke();a.x+=(m.x-a.x)*.004;a.y+=(m.y-a.y)*.004}}
+ rmo||requestAnimationFrame(fr)}
+addEventListener('resize',rs);addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});rs();fr()})();
+// page tabs
+const TB=['overview','trends','view3d','gender','data','method','sources'],nv=[...document.querySelectorAll('nav a')],up=q('up');let cur;
+function show(t){if(!TB.includes(t))t=TB.includes(location.hash.slice(1))?location.hash.slice(1):TB[0];if(t===cur)return;cur=t;document.body.dataset.tab=t;
+ TB.forEach(k=>q('pg-'+k).hidden=k!==t);nv.forEach(a=>{const on=a.dataset.t===t;a.classList.toggle('act',on);a.setAttribute('aria-selected',on)});
+ if(t==='gender'){const g=q('gp');g.classList.remove('on');setTimeout(()=>g.classList.add('on'),80)}
+ ch&&ch.resize();ch2&&ch2.resize();t==='view3d'&&window.i3&&i3();scrollTo({top:0})}
+nv.forEach(a=>a.onclick=e=>{e.preventDefault();try{location.hash=a.dataset.t}catch(_){}show(a.dataset.t)});
+addEventListener('hashchange',()=>show());show();
+addEventListener('scroll',()=>{up.style.display=scrollY>600?'block':'none'},{passive:true});up.onclick=()=>scrollTo({top:0});
+mk();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const box=q('st3'),cv3=q('c3'),tt=q('tt3'),rmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ren,scn,cam,rc,grp,bars=[],lt=[],ready=false,auto=!rmo,m3='p',yaw=-.5,pit=.5,dist=32,drag=null,AU,lines=[],PJV=[],PJ3=false,ST=25,DUR=900,t0=0;
+const xs=i=>(i-(PJ3?20:17.5))*.9,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const col=v=>new THREE.Color('rgb('+C(v).split(' ').join(',')+')');
+function lbl(t,c){const k=document.createElement('canvas');k.width=256;k.height=64;const x=k.getContext('2d');x.font='600 34px JetBrains Mono,monospace';x.textAlign='center';x.fillStyle=c;x.shadowColor=c;x.shadowBlur=8;x.fillText(t,128,44);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(k),transparent:true,depthWrite:false}));s.scale.set(4,1,1);return s}
+function build3(){
+ if(grp){scn.remove(grp);grp.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&(o.material.map&&o.material.map.dispose(),o.material.dispose())})}
+ grp=new THREE.Group();bars=[];lines=[];
+ const cy=col('--cy'),vi=col('--vi'),mg=col('--mg'),au=col('--au'),mu=C('--mu').split(' ').join(',');AU=au;
+ lt[0].color.copy(cy);lt[1].color.copy(vi);
+ const rows=m3==='p'?[0]:m3==='l'?[1]:[0,1],zs=rows.length>1?[2.6,-2.6]:[0],zf=Math.max(...zs)+1.3,geo=new THREE.BoxGeometry(1,1,1);
+ const g=new THREE.GridHelper(44,44,cy,cy);g.material.transparent=true;g.material.opacity=.2;grp.add(g);
+ rows.forEach((r,ri)=>{const z=zs[ri],A=r?F:L,hh=i=>r?F[i]/1800:(L[i]-55)/18*10,lo=r?mg:vi,hi=r?au:cy;
+  for(let i=0;i<36;i++){const v=A[i],miss=v==null,h=miss?.2:cl(hh(i),.15,11),n=miss?0:cl(h/10,0,1);
+   const c=miss?mg.clone():new THREE.Color().lerpColors(lo,hi,n);
+   const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35,metalness:.25,roughness:.4,transparent:true,opacity:miss?.55:.92}));
+   m.scale.set(.62,h,.62);m.position.set(xs(i),h/2,z);m.userData={i,r,c,h};grp.add(m);bars.push(m)}
+  let seg=[];const fl=()=>{if(seg.length>1){const l=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seg),seg.length*6,.06,8),new THREE.MeshBasicMaterial({color:r?mg:cy,transparent:true,opacity:0}));grp.add(l);lines.push(l)}seg=[]};
+  for(let i=0;i<36;i++){A[i]==null?fl():seg.push(new THREE.Vector3(xs(i),hh(i)+.06,z))}fl();
+  (r?[0,6,12,18]:[55,60,65,70]).forEach(v=>{const t=lbl(r?v+'M':v+'%','rgba('+mu+',1)');t.position.set(r?18.4:-18.4,r?v/1.8:(v-55)/1.8,z);grp.add(t)});
+  if(!r){const pl=new THREE.Mesh(new THREE.PlaneGeometry(33,2.2),new THREE.MeshBasicMaterial({color:au,transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false}));pl.rotation.x=-Math.PI/2;pl.position.set(0,(66.2-55)/1.8,z);grp.add(pl)}
+ });
+ PJV=[];if(PJ3&&rows.includes(0)){const pm=PJ(+q('pw').value);PJV=[0,1,2,3,4].map(k=>pm.f(2026+k));PJV.forEach((v,k)=>{const h=cl((v-55)/18*10,.15,11),m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:au,emissive:au,emissiveIntensity:.5,transparent:true,opacity:.4}));m.scale.set(.62,h,.62);m.position.set(xs(36+k),h/2,zs[0]);m.userData={i:36+k,r:0,c:au,h};grp.add(m);bars.push(m)})}
+ [0,10,20,30,35,...(PJV.length?[40]:[])].forEach(i=>{const t=lbl(String(1990+i),'rgba('+mu+',1)');t.position.set(xs(i),-.6,zf);grp.add(t)});
+ const bm=new THREE.Mesh(new THREE.PlaneGeometry(zs.length>1?9:3.4,11),new THREE.MeshBasicMaterial({color:au,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}));bm.rotation.y=Math.PI/2;bm.position.y=5.5;grp.add(bm);grp.userData.bm=bm;
+ scn.add(grp);ST=25;DUR=900;t0=performance.now();upd3()}
+function upd3(){if(!ready)return;const si=sel-1990;
+ bars.forEach(b=>{const s=b.userData.i===si,c=s?AU:b.userData.c;b.material.color.copy(c);b.material.emissive.copy(c);b.material.emissiveIntensity=s?.95:.35});
+ grp.userData.bm.position.x=xs(si);
+ q('rd3').textContent=sel+': '+(L[si]==null?'DOSM N/A (missing data)':L[si].toFixed(1)+'% participation')+(F[si]==null?'':', '+(F[si]/1000).toFixed(2)+'M labour force')}
+function rsz(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h||!ren)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function pick(e){const r=box.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);rc.setFromCamera(v,cam);return rc.intersectObjects(bars,false)[0]}
+function loop(){requestAnimationFrame(loop);if(q('pg-view3d').hidden||!ren)return;
+ const nw=performance.now()-t0;bars.forEach(b=>{const u=b.userData,k=cl((nw-u.i*ST)/DUR,0,1),e=rmo?1:1-Math.pow(1-k,3);b.scale.y=Math.max(.001,u.h*e);b.position.y=b.scale.y/2});lines.forEach(l=>l.material.opacity=rmo?1:cl((nw-ST*36)/600,0,1));
+ if(auto&&!drag)yaw+=.0025;
+ cam.position.set(Math.sin(yaw)*Math.cos(pit)*dist,Math.sin(pit)*dist+3,Math.cos(yaw)*Math.cos(pit)*dist);cam.lookAt(0,3.5,0);ren.render(scn,cam)}
+window.i3=function(){if(ready){rsz();return}
+ if(typeof THREE==='undefined'){box.textContent='The 3D engine could not load in this view.';return}
+ try{ren=new THREE.WebGLRenderer({canvas:cv3,antialias:true,alpha:true})}catch(e){box.textContent='3D graphics are not supported on this device.';return}
+ ren.setPixelRatio(Math.min(devicePixelRatio||1,2));scn=new THREE.Scene();cam=new THREE.PerspectiveCamera(42,1,.1,300);rc=new THREE.Raycaster();
+ scn.add(new THREE.AmbientLight(0xffffff,.7));const a=new THREE.PointLight(0xffffff,1.3,90),b=new THREE.PointLight(0xffffff,1.1,90);a.position.set(-16,18,12);b.position.set(18,12,-12);scn.add(a,b);lt=[a,b];
+ const d=new THREE.DirectionalLight(0xffffff,.45);d.position.set(0,20,25);scn.add(d);
+ ready=true;new ResizeObserver(rsz).observe(box);build3();rsz();loop();
+ box.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yw:yaw,pt:pit,mv:false};box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.mv=true;yaw=drag.yw-dx*.006;pit=cl(drag.pt+dy*.004,.12,1.3);tt.style.display='none';return}
+  const h=pick(e);if(!h){tt.style.display='none';return}const i=h.object.userData.i,r=h.object.userData.r,rr=box.getBoundingClientRect();
+  tt.textContent=(1990+i)+' · '+(i>35?'projection '+PJV[i-36].toFixed(1)+'% (illustrative)':r?(F[i]==null?'labour force N/A':(F[i]/1000).toFixed(2)+'M labour force'):(L[i]==null?'DOSM N/A (missing data)':L[i].toFixed(1)+'%'));
+  tt.style.display='block';tt.style.left=Math.min(e.clientX-rr.left+14,rr.width-190)+'px';tt.style.top=(e.clientY-rr.top+14)+'px'});
+ box.addEventListener('pointerup',e=>{if(drag&&!drag.mv){const h=pick(e);h&&h.object.userData.i<36&&go(1990+h.object.userData.i)}drag=null});
+ box.addEventListener('pointerleave',()=>{tt.style.display='none'});
+ box.addEventListener('pointercancel',()=>{drag=null});
+};
+q('ar').textContent=(auto?'❚❚':'▶')+' Auto-rotate';
+q('ar').onclick=()=>{auto=!auto;q('ar').textContent=(auto?'❚❚':'▶')+' Auto-rotate'};
+q('rv3').onclick=()=>{yaw=-.5;pit=.5;dist=32};
+[['v1','p'],['v2','l'],['v3','b']].forEach(([id,m])=>q(id).onclick=()=>{m3=m;['v1','v2','v3'].forEach(k=>q(k).setAttribute('aria-pressed',k===id));ready&&build3()});
+const rb=()=>ready&&build3();new MutationObserver(rb).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',rb);
+q('tl3').onclick=()=>{ST=110;DUR=700;t0=performance.now()};q('pj3').onclick=()=>{PJ3=!PJ3;q('pj3').textContent=PJ3?'Hide projection':'Show projection (illustrative)';ready&&build3()};
+const _g3=go;go=y=>{_g3(y);upd3()};
+cur==='view3d'&&window.i3();
+})();
+</script>
+<script>
+// sources
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GS=(t,n)=>'https://www.google.com/search?q='+encodeURIComponent(t)+(n?'&tbm=nws':'');
+const LN=(u,t,c)=>`<a class="${c||''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
+const CK='Checked in search results, Dec 2026',GR='Cited in the Group 7 report, not re-checked';
+const REF=[
+[[2025],'Government','DOSM','Labour Force Survey 2025 (release page)','https://www.dosm.gov.my/portal-main/release-content/labour-force-survey-2025',CK],
+[[2025],'Government','DOSM','Labour Force Survey Report 2025 (PDF)','https://storage.dosm.gov.my/labour/lfs_annual_2025.pdf',CK],
+[[2025],'Government','DOSM','Labour Force Statistics 2025, media statement (26 Jun 2026)','https://www.dosm.gov.my/uploads/release-content/file_20260626114308.pdf',CK],
+[[2025],'Central bank','Bank Negara Malaysia','Economic and Monetary Review 2025, chapter 1','https://www.bnm.gov.my/publications/emr2025/ch1',CK],
+[[2025],'News','The Star','Wage-setting institutions must be strengthened, says Bank Negara (31 Mar 2026)','https://www.thestar.com.my/business/business-news/2026/03/31/wage-setting-institutions-must-be-strengthened-to-ensure-meaningful-income-growth---bank-negara',CK],
+[[2026],'Central bank','Bank Negara Malaysia','Quarterly Bulletin, second quarter 2026 (PDF)','https://www.bnm.gov.my/documents/20124/22398807/qb26q2_en_book.pdf',CK],
+[[2026],'Government','DOSM','Labour Force Survey Report, Q2 2026','https://www.dosm.gov.my/portal-main/release-content/labour-force-survey-report-q22026',GR],
+[[2026],'Government','DOSM','Labour Force Statistics, June 2026','https://www.dosm.gov.my/portal-main/release-content/labour-force-statistics-june-2026',GR],
+[[2026],'Government','DOSM','Labour Market Review, Q2 2026','https://www.dosm.gov.my/portal-main/release-content/labour-market-review-lmr-q22026',GR],
+[[2020],'Government','DOSM','Labour Force Survey Report, Malaysia, 2020','https://www.dosm.gov.my/portal-main/release-content/labour-force-survey-report-malaysia-2020',CK],
+[[2020],'Government','DOSM','Key Statistics of Labour Force, December 2020','https://www.dosm.gov.my/portal-main/release-content/key-statistics-of-labour-force-in-malaysia-december-2020',CK],
+[[1998],'Central bank','Bank Negara Malaysia','Annual Report 1998','https://www.bnm.gov.my/-/bnm-annual-report-1998',CK],
+[[1998],'Central bank','Bank Negara Malaysia','Governor’s speech at the 1998 Annual Report press conference','https://www.bnm.gov.my/-/governor-tan-sri-ali-abul-hassan-s-speech-at-the-1998-annual-report-press-conference',CK],
+[[1998],'Government','Ministry of Finance','Economic Report 1998/1999 (archive)','https://mof.gov.my/portal/arkib/economy/ec1999.html',CK],
+[[1997],'Central bank','Bank Negara Malaysia','Governor’s speech at the 1997 Annual Report press conference','https://www.bnm.gov.my/-/governor-tan-sri-ahmad-mohd-don-s-speech-at-the-1997-annual-report-press-conference',CK],
+[[1991,1994],'International','World Bank','Labor force participation rate, total, modelled ILO estimate (ages 15+)','https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SL.TLF.CACT.ZS',GR],
+[[0],'Government','OpenDOSM','Annual principal labour force statistics (data catalogue)','https://open.dosm.gov.my/data-catalogue/lfs_year',GR],
+[[0],'Government','DOSM','MyLabourHub labour market data','https://mylabourhub.dosm.gov.my',CK]];
+const OF=[['DOSM',y=>`site:dosm.gov.my "labour force" ${y}`],['Bank Negara',y=>`site:bnm.gov.my ${y} labour employment unemployment`],['Ministry of Finance',y=>`site:mof.gov.my ${y} economic report labour employment`]];
+const NW=[['Bernama','bernama.com'],['The Star','thestar.com.my'],['New Straits Times','nst.com.my'],['The Edge','theedgemalaysia.com']];
+const rf=r=>`<li><a href="${esc(r[4])}" target="_blank" rel="noopener noreferrer"><span class="bd">${esc(r[1])}</span>${esc(r[3])}<small>${r[0][0]?r[0].join(', ')+' · ':'General · '}${esc(r[2])} · ${esc(r[5])}</small></a></li>`;
+function strip(y){const mine=REF.filter(r=>r[0].includes(y)),dt=` after:${y}-01-01 before:${y+1}-01-01`;
+ return `<div class="sh">Sources for ${y}<small>${L[y-1990]==null?'No DOSM observation this year · ':''}tap another year to change</small></div>
+ <div class="sg"><span class="sl">Official</span>${OF.map(o=>LN(GS(o[1](y)),o[0])).join('')}${LN('https://open.dosm.gov.my/data-catalogue/lfs_year','OpenDOSM data')}</div>
+ <div class="sg"><span class="sl">News in ${y}</span>${NW.map(n=>LN(GS(`site:${n[1]} Malaysia labour force participation unemployment${dt}`,1),n[0],'nw')).join('')}</div>
+ ${mine.length?`<div class="sg"><span class="sl">Checked links</span></div><ul class="rf">${mine.map(rf).join('')}</ul>`:`<p class="nt">No checked link is saved for ${y} yet. Use the searches above. Annual figures are often published the next year, so try ${y+1} too.</p>`}`}
+function srcUpd(){['sr3','srt','srm'].forEach(i=>{q(i).innerHTML=strip(sel)});q('sy').value=sel}
+function lib(){const f=q('rfl').value;q('rl').innerHTML=REF.filter(r=>!f||r[1]===f).map(rf).join('')}
+Y.forEach(y=>q('sy').add(new Option(y,y)));q('sy').onchange=e=>go(+e.target.value);q('rfl').onchange=lib;lib();
+const _g4=go;go=y=>{_g4(y);srcUpd()};srcUpd();
+</script>
+<script>
+document.addEventListener('pointermove',e=>{const p=e.target.closest&&e.target.closest('.p');if(p){const r=p.getBoundingClientRect();p.style.setProperty('--mx',e.clientX-r.left+'px');p.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
+q('op').onchange=q('pw').onchange=()=>build();
+</script>
+</body></html>
